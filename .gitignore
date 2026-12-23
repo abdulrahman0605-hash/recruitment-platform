@@ -1,0 +1,12 @@
+wp-admin/
+wp-includes/
+wp-config.php
+index.php
+wp-load.php
+wp-settings.php
+wp-content/uploads/
+*.sql
+*.sqlite
+.env
+.DS_Store
+Thumbs.db
