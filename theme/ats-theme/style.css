@@ -1,5 +1,354 @@
 /*
 Theme Name: ATS Theme
-Description: Custom recruitment theme without page builders.
-Version: 0.1.0
+Author: Recruitment Team
+Description: Custom responsive theme for the Recruitment & Applicant Tracking System.
+Version: 1.0.1
 */
+
+:root {
+	--ats-bg: #f1f5f9;
+	--ats-surface: #ffffff;
+	--ats-surface-soft: #f8fafc;
+	--ats-text: #0f172a;
+	--ats-muted: #475569;
+	--ats-border: #e2e8f0;
+	--ats-primary: #1d4ed8;
+	--ats-primary-hover: #1e40af;
+	--ats-open-bg: #dcfce7;
+	--ats-open-text: #166534;
+	--ats-closed-bg: #fee2e2;
+	--ats-closed-text: #991b1b;
+	--ats-radius: 12px;
+	--ats-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--ats-text);
+	background: var(--ats-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--ats-primary);
+	text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+	text-decoration: underline;
+	outline-offset: 2px;
+}
+
+/* Header & Navigation */
+.ats-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: rgba(255, 255, 255, 0.96);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--ats-border);
+	margin-bottom: 28px;
+}
+
+body.admin-bar .ats-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .ats-header {
+		top: 46px;
+	}
+}
+
+.ats-container {
+	width: 100%;
+	max-width: 1040px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.ats-nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	min-height: 68px;
+	flex-wrap: wrap;
+}
+
+.ats-brand {
+	font-size: 1.25rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--ats-text);
+}
+
+.ats-brand:hover {
+	text-decoration: none;
+}
+
+.ats-nav-links {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.ats-nav-links a {
+	color: var(--ats-muted);
+	font-weight: 600;
+	font-size: 0.95rem;
+	padding: 8px 12px;
+	border-radius: 8px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ats-nav-links a:hover,
+.ats-nav-links a:focus-visible {
+	background: var(--ats-surface-soft);
+	color: var(--ats-text);
+	text-decoration: none;
+}
+
+/* Headings */
+main h1 {
+	margin: 0 0 20px;
+	font-size: clamp(1.6rem, 3vw, 2.15rem);
+	font-weight: 800;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+main h2 {
+	margin: 0 0 12px;
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+}
+
+/* Cards */
+.ats-card {
+	background: var(--ats-surface);
+	border: 1px solid var(--ats-border);
+	border-radius: var(--ats-radius);
+	padding: 22px 24px;
+	margin-bottom: 16px;
+	box-shadow: var(--ats-shadow);
+}
+
+/* Filters */
+.ats-filters {
+	display: grid;
+	grid-template-columns: minmax(200px, 1fr) minmax(200px, 1fr) auto;
+	gap: 16px;
+	align-items: end;
+	margin-bottom: 24px;
+}
+
+.ats-filters > div {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.ats-filters label,
+.ats-form label {
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--ats-muted);
+}
+
+.ats-filters input,
+.ats-filters select,
+.ats-form input,
+.ats-form select,
+.ats-form textarea {
+	width: 100%;
+	min-height: 42px;
+	padding: 9px 12px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-family: inherit;
+	color: var(--ats-text);
+	background: var(--ats-surface);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ats-filters input:focus,
+.ats-filters select:focus,
+.ats-form input:focus,
+.ats-form select:focus,
+.ats-form textarea:focus {
+	outline: none;
+	border-color: var(--ats-primary);
+	box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+/* Buttons */
+.ats-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 42px;
+	padding: 0 18px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: var(--ats-primary);
+	color: #fff;
+	font-size: 0.925rem;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+.ats-btn:hover,
+.ats-btn:focus-visible {
+	background: var(--ats-primary-hover);
+	text-decoration: none;
+}
+
+.ats-btn:active {
+	transform: translateY(1px);
+}
+
+.ats-btn-secondary {
+	background: var(--ats-surface-soft);
+	color: var(--ats-text);
+	border-color: #cbd5e1;
+}
+
+.ats-btn-secondary:hover,
+.ats-btn-secondary:focus-visible {
+	background: #e2e8f0;
+}
+
+/* Job Card Content */
+.ats-card h2 a {
+	color: var(--ats-text);
+}
+
+.ats-card h2 a:hover {
+	color: var(--ats-primary);
+	text-decoration: none;
+}
+
+.ats-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	margin: 10px 0 16px;
+	color: var(--ats-muted);
+	font-size: 0.9rem;
+}
+
+.ats-meta > span:not(.ats-badge) {
+	display: inline-flex;
+	align-items: center;
+	background: var(--ats-surface-soft);
+	border: 1px solid var(--ats-border);
+	border-radius: 999px;
+	padding: 3px 10px;
+}
+
+.ats-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 11px;
+	border-radius: 999px;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.ats-badge-open {
+	background: var(--ats-open-bg);
+	color: var(--ats-open-text);
+}
+
+.ats-badge-closed {
+	background: var(--ats-closed-bg);
+	color: var(--ats-closed-text);
+}
+
+/* Tables */
+.ats-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--ats-border);
+	border-radius: 10px;
+}
+
+.ats-table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--ats-surface);
+}
+
+.ats-table th,
+.ats-table td {
+	padding: 12px 14px;
+	text-align: left;
+	border-bottom: 1px solid var(--ats-border);
+	vertical-align: top;
+}
+
+.ats-table th {
+	background: var(--ats-surface-soft);
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--ats-muted);
+}
+
+.ats-table tr:last-child td {
+	border-bottom: none;
+}
+
+/* Footer */
+.ats-footer {
+	margin-top: 48px;
+	padding: 24px 0;
+	border-top: 1px solid var(--ats-border);
+	background: var(--ats-surface);
+	color: var(--ats-muted);
+	font-size: 0.875rem;
+	text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.ats-filters {
+		grid-template-columns: 1fr;
+	}
+
+	.ats-filters > div:last-child {
+		width: 100%;
+	}
+
+	.ats-filters > div:last-child .ats-btn {
+		flex: 1;
+	}
+}
+
+@media (max-width: 640px) {
+	.ats-nav {
+		padding: 12px 0;
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.ats-card {
+		padding: 18px;
+	}
+}
