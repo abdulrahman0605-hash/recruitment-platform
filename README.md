@@ -97,4 +97,4 @@ Target test fixture coverage (fictional accounts and sample PDFs only):
 
 ## AI Assistance
 
-AI assistance was used for code review, security/privacy checks, test-case planning, and documentation drafting.
+- AI assistance was used for drafting parts of the code, reviewing edge cases, security/privacy checks, and documentation; all integration, local testing, and final decisions were completed and verified manually.
